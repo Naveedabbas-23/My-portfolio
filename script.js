@@ -135,7 +135,9 @@ async function trySendViaEmailJS(data) {
     }
 
     // Initialize (safe to call multiple times; quick and idempotent)
+    // Use only the public key here; it is safe for client-side.
     window.emailjs.init(EMAILJS_PUBLIC_KEY);
+
 
     // Template variables MUST match your EmailJS template fields
     const templateParams = {
@@ -175,22 +177,19 @@ contactForm?.addEventListener('submit', async (e) => {
     // Frontend validation (prevents fake success + reduces bad requests)
     if (!data.name || data.name.length < 2 || data.name.length > 80) {
         showContactMessage('Please enter your name (2-80 characters).', 'error');
-        showNotification('Please enter your name (2-80 characters).', 'error');
         return;
     }
 
     if (!data.email || !isValidEmail(data.email) || data.email.length > 120) {
-
         showContactMessage('Please enter a valid email address.', 'error');
-        showNotification('Please enter a valid email address.', 'error');
         return;
     }
 
     if (!data.message || data.message.length < 5 || data.message.length > 2000) {
         showContactMessage('Message must be 5-2000 characters.', 'error');
-        showNotification('Message must be 5-2000 characters.', 'error');
         return;
     }
+
 
     // Update button state
     button.disabled = true;
@@ -203,7 +202,6 @@ contactForm?.addEventListener('submit', async (e) => {
             await trySendViaEmailJS(data);
 
             showContactMessage('Message sent successfully! I\'ll get back to you soon.', 'success');
-            showNotification('Message sent successfully! I\'ll get back to you soon.', 'success');
             contactForm.reset();
             return;
         }
