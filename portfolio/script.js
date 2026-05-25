@@ -2,7 +2,7 @@
 const menuToggle = document.getElementById('menuToggle');
 const contactFormEl = document.getElementById('contactForm');
 const navMenu = document.getElementById('navMenu');
-const navLinks = document.querySelectorAll('.nav-link');
+const navLinks = document.querySelectorAll('.nav-links a');
 const contactForm = document.getElementById('contactForm');
 
 // ==================== Mobile Menu Toggle ====================
@@ -72,7 +72,7 @@ function updateActiveNavLink() {
         const sectionHeight = section.offsetHeight;
         const sectionTop = section.offsetTop - 100;
         const sectionId = section.getAttribute('id');
-        const navLink = document.querySelector(`.nav-link[href="#${sectionId}"]`);
+        const navLink = document.querySelector(`.nav-links a[href="#${sectionId}"]`);
 
 
         if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
