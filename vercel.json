@@ -1,0 +1,18 @@
+{
+  "version": 2,
+  "routes": [
+    { "src": "/api/(.*)", "dest": "/portfolio/api/$1" },
+    { "src": "/(.+)", "dest": "/portfolio/index.html" },
+    { "src": "/", "dest": "/portfolio/index.html" }
+  ],
+  "builds": [
+    {
+      "src": "portfolio/api/**/*.js",
+      "use": "@vercel/node"
+    },
+    {
+      "src": "portfolio/**",
+      "use": "@vercel/static"
+    }
+  ]
+}
