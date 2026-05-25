@@ -1,5 +1,6 @@
 // ==================== DOM Elements ====================
 const menuToggle = document.getElementById('menuToggle');
+const contactFormEl = document.getElementById('contactForm');
 const navMenu = document.getElementById('navMenu');
 const navLinks = document.querySelectorAll('.nav-link');
 const contactForm = document.getElementById('contactForm');
@@ -197,16 +198,8 @@ contactForm?.addEventListener('submit', async (e) => {
     button.style.opacity = '0.7';
 
     try {
-        // Prefer EmailJS; fallback to backend /send-message
-        if (window.emailjs) {
-            await trySendViaEmailJS(data);
-
-            showContactMessage('Message sent successfully! I\'ll get back to you soon.', 'success');
-            contactForm.reset();
-            return;
-        }
-
-        const endpoints = ['/api/send-message', '/send-message'];
+        // Send via backend (Nodemailer Gmail SMTP)
+        const endpoints = ['http://localhost:5000/send-message'];
     let response;
     let result = {};
 
