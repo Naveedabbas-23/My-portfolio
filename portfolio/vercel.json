@@ -1,7 +1,8 @@
 {
   "version": 2,
   "routes": [
-    { "src": "/send-message", "dest": "/api/send-message.js" },
-    { "src": "/api/send-message", "dest": "/api/send-message.js" }
+    { "src": "/send-message", "dest": "/api/send-message" },
+    { "src": "/api/send-message", "dest": "/api/send-message" }
   ]
 }
+
