@@ -2,6 +2,7 @@
   "version": 2,
   "routes": [
     { "src": "/api/(.*)", "dest": "/portfolio/api/$1" },
+    { "src": "/(.+)\\.(jpg|jpeg|png|gif|svg|css|js|woff|woff2|ttf|eot)$", "dest": "/portfolio/$1.$2" },
     { "src": "/(.+)", "dest": "/portfolio/index.html" },
     { "src": "/", "dest": "/portfolio/index.html" }
   ],
