@@ -1,0 +1,5 @@
+.git
+.gitignore
+.env.local
+TODO.md
+node_modules

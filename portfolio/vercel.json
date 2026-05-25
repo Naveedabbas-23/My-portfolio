@@ -1,19 +1,13 @@
 {
   "version": 2,
-  "public": ".",
+  "env": {},
+  "build": {
+    "env": {}
+  },
   "routes": [
-    {
-      "src": "/api/(.*)",
-      "dest": "/api/$1"
-    },
-    {
-      "src": "/(.*\\.(?:css|js|jpg|jpeg|png|gif|ico|svg|woff|woff2))$",
-      "dest": "/$1"
-    },
-    {
-      "src": "/(.*)",
-      "dest": "/index.html"
-    }
+    { "src": "/api/(.*)", "dest": "/api/$1" },
+    { "src": "/(.+)", "dest": "/index.html" },
+    { "src": "/", "dest": "/index.html" }
   ]
 }
 
